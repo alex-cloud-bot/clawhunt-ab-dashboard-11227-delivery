@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Signal · 结账页 A/B 实验看板</title>
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <a class="skip" href="#readout">跳到实验结果</a>
+  <header class="mast">
+    <div class="shell mast-inner">
+      <a class="brand" href="#top" aria-label="Signal 实验工作台">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span>signal<span class="brand-period">.</span> <small>实验工作台</small></span>
+      </a>
+      <span class="local-badge"><span class="status-dot" aria-hidden="true"></span> 纯离线 · 本地数据</span>
+    </div>
+  </header>
+  <main class="shell" id="top">
+    <section class="page-title" aria-labelledby="page-heading">
+      <div>
+        <p class="eyebrow">增长实验 / 结账页 · 01</p>
+        <h1 id="page-heading">结账页 A/B 实验</h1>
+        <p class="lede">比较 A 原版两步结账与 B 候选单页结账：单页方案能否带来更多购买转化？</p>
+      </div>
+      <div class="experiment-key"><span class="meta-label">核心指标</span><strong>购买转化率</strong><span>每名结账用户 · 单一购买结果</span></div>
+    </section>
+
+    <section class="filters panel" aria-labelledby="filter-heading">
+      <div class="panel-heading filter-heading">
+        <div><h2 id="filter-heading">筛选分析范围</h2><p class="muted">选择设备与日期范围；指标、图表和明细使用同一筛选结果。</p></div>
+        <button type="button" id="reset" class="button quiet">重置筛选</button>
+      </div>
+      <div class="filter-grid">
+        <div class="field">
+          <label for="device">设备</label>
+          <select id="device"><option value="all">全部设备</option></select>
+        </div>
+        <div class="field">
+          <label for="from">开始日期</label>
+          <input type="date" id="from" aria-describedby="date-hint">
+        </div>
+        <div class="field">
+          <label for="to">结束日期</label>
+          <input type="date" id="to" aria-describedby="date-hint">
+        </div>
+        <p id="date-hint" class="field-help">日期含首尾两天。<br>留空则不限该端日期。</p>
+      </div>
+      <p id="filter-error" class="notice error" role="alert" hidden></p>
+      <div class="data-strip">
+        <div class="source">
+          <span class="meta-label">数据来源</span>
+          <strong id="source">示例结账数据（虚构）</strong>
+          <span class="muted" id="source-meta"></span>
+        </div>
+        <div class="data-actions">
+          <label class="button action import-control"><span aria-hidden="true">↑</span> 导入本地 CSV<input type="file" id="csv" accept=".csv,text/csv" aria-label="导入本地 CSV"></label>
+          <button class="button quiet" id="restore" type="button">恢复示例数据</button>
+        </div>
+      </div>
+      <p id="import-status" class="notice" role="status" hidden></p>
+      <p id="import-error" class="notice error" role="alert" hidden></p>
+    </section>
+
+    <section id="readout" class="readout" aria-labelledby="readout-heading">
+      <div class="readout-heading">
+        <div><p class="eyebrow">当前分析范围</p><h2 id="readout-heading">实验结果概览</h2><p id="scope" class="muted"></p></div>
+        <div class="scope-total"><span class="meta-label">结账用户总数</span><strong id="total">—</strong><small id="record-count"></small></div>
+      </div>
+      <p class="sr-only" id="announcement" role="status" aria-live="polite"></p>
+      <div class="metric-grid">
+        <article class="metric panel metric-a">
+          <p class="metric-label"><span class="swatch a" aria-hidden="true"></span> A · 原版</p>
+          <strong class="metric-value" id="a-rate">—</strong>
+          <p class="metric-detail" id="a-count">两步结账</p>
+        </article>
+        <article class="metric panel metric-b">
+          <p class="metric-label"><span class="swatch b" aria-hidden="true"></span> B · 候选</p>
+          <strong class="metric-value" id="b-rate">—</strong>
+          <p class="metric-detail" id="b-count">单页结账</p>
+        </article>
+        <article class="metric panel metric-effect">
+          <p class="metric-label">绝对提升 <span class="tag">B − A</span></p>
+          <strong class="metric-value" id="effect">—</strong>
+          <p class="metric-detail">转化率差（百分点 pp）</p>
+        </article>
+        <article class="metric panel metric-lift">
+          <p class="metric-label">相对提升</p>
+          <strong class="metric-value" id="lift">—</strong>
+          <p class="metric-detail" id="lift-note">以 A 原版为基准</p>
+        </article>
+      </div>
+
+      <div class="chart-grid">
+        <section class="panel chart-panel">
+          <div class="panel-heading">
+            <div><p class="eyebrow">01 / 观察到的转化</p><h2>按实验组转化率</h2><p class="muted">柱形从 0% 开始；组别与数值同时标示。</p></div>
+            <span class="unit">%</span>
+          </div>
+          <div class="rate-chart" id="rate-chart" role="img" aria-label="">
+            <div class="rate-row">
+              <div class="rate-label"><span><span class="swatch a" aria-hidden="true"></span> A · 两步结账（原版）</span><strong id="chart-a-rate">—</strong></div>
+              <div class="rate-track" id="a-track"><div class="rate-fill a" id="a-bar"></div></div>
+              <p class="rate-count" id="chart-a-count"></p>
+            </div>
+            <div class="rate-row">
+              <div class="rate-label"><span><span class="swatch b" aria-hidden="true"></span> B · 单页结账（候选）</span><strong id="chart-b-rate">—</strong></div>
+              <div class="rate-track" id="b-track"><div class="rate-fill b" id="b-bar"></div></div>
+              <p class="rate-count" id="chart-b-count"></p>
+            </div>
+            <div class="axis-labels rate-axis" aria-hidden="true"><span>0%</span><span id="axis-mid">—</span><span id="axis-max">—</span></div>
+          </div>
+        </section>
+
+        <section class="panel chart-panel uncertainty">
+          <div class="panel-heading">
+            <div><p class="eyebrow">02 / 效果及不确定性</p><h2>绝对提升的置信区间</h2><p class="muted">双侧近似 95% 置信区间，单位为百分点（pp）。</p></div>
+            <span class="unit">pp</span>
+          </div>
+          <div id="verdict" class="verdict missing">当前无法比较</div>
+          <p id="interval" class="interval-text">约 95% CI：—</p>
+          <div class="ci-graphic" id="ci-graphic" role="img" aria-label="" hidden>
+            <div class="ci-track">
+              <div class="ci-axis"></div>
+              <div class="ci-zero" id="ci-zero"></div>
+              <div class="ci-band" id="ci-band"></div>
+              <div class="ci-point" id="ci-point"></div>
+            </div>
+            <div class="axis-labels ci-ticks" aria-hidden="true"><span id="ci-left"></span><strong>0 · 无差异</strong><span id="ci-right"></span></div>
+          </div>
+          <p id="ci-unavailable" class="ci-unavailable" hidden>当前筛选下无法计算置信区间。</p>
+          <p class="interpretation" id="meaning"></p>
+        </section>
+      </div>
+
+      <section class="panel trend-panel" aria-labelledby="trend-heading">
+        <div class="panel-heading trend-heading">
+          <div><p class="eyebrow">03 / 日期趋势</p><h2 id="trend-heading">逐日转化率趋势</h2><p class="muted">在选定设备内，按日重新汇总人数后计算转化率；缺失日期不连线。</p></div>
+          <div class="trend-legend"><span><i class="line-key a" aria-hidden="true"></i> A · 原版</span><span><i class="line-key b" aria-hidden="true"></i> B · 候选</span></div>
+        </div>
+        <div id="trend-empty" class="empty-chart" hidden>当前筛选没有可计算的逐日转化率。</div>
+        <div class="trend-frame" id="trend-frame">
+          <div class="trend-y" aria-hidden="true"><span id="trend-max"></span><span id="trend-mid"></span><span>0%</span></div>
+          <div class="trend-body">
+            <svg id="trend-plot" class="trend-plot" viewBox="0 0 600 180" preserveAspectRatio="none" role="img" aria-label="">
+              <line class="gridline" x1="8" y1="8" x2="592" y2="8"></line>
+              <line class="gridline" x1="8" y1="90" x2="592" y2="90"></line>
+              <line class="gridline" x1="8" y1="172" x2="592" y2="172"></line>
+              <path class="trend-a" id="trend-a" d=""></path>
+              <path class="trend-b" id="trend-b" d=""></path>
+              <g id="trend-a-points" class="points-a"></g>
+              <g id="trend-b-points" class="points-b"></g>
+            </svg>
+            <div class="axis-labels trend-dates" aria-hidden="true"><span id="trend-first"></span><span id="trend-last"></span></div>
+          </div>
+        </div>
+        <p id="trend-note" class="muted chart-foot"></p>
+      </section>
+
+      <section class="panel totals-panel" aria-labelledby="totals-heading">
+        <div class="panel-heading"><div><p class="eyebrow">04 / 聚合明细</p><h2 id="totals-heading">核对当前分析样本</h2><p class="muted">下表是当前指标的实际分子（购买人数）与分母（结账用户数）。</p></div></div>
+        <table class="totals-table" aria-label="当前分组汇总">
+          <thead><tr><th scope="col">实验组</th><th scope="col">结账人数</th><th scope="col">购买人数</th><th scope="col">转化率</th></tr></thead>
+          <tbody>
+            <tr><th scope="row"><span class="swatch a" aria-hidden="true"></span> A · 原版</th><td id="table-an">—</td><td id="table-ak">—</td><td id="table-ar">—</td></tr>
+            <tr><th scope="row"><span class="swatch b" aria-hidden="true"></span> B · 候选</th><td id="table-bn">—</td><td id="table-bk">—</td><td id="table-br">—</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section class="panel register-panel" aria-labelledby="register-heading">
+        <div class="panel-heading">
+          <div><p class="eyebrow">05 / 日期 × 设备明细</p><h2 id="register-heading">所选日期与设备明细</h2><p class="muted">每行对应一个日期和设备，显示 A/B 转化率及购买人数 / 结账人数；差值仅作描述性比较。</p></div>
+          <span id="group-count" class="pill">—</span>
+        </div>
+        <table class="register-table" aria-label="当前日期与设备分组明细">
+          <thead><tr><th scope="col">日期 / 设备</th><th scope="col">A · 原版</th><th scope="col">B · 候选</th><th scope="col">B − A</th></tr></thead>
+          <tbody id="strata-rows"></tbody>
+        </table>
+        <nav class="pager" id="pager" aria-label="明细分页" hidden>
+          <button type="button" class="button quiet" id="prev-page">上一页</button>
+          <span id="page-status"></span>
+          <button type="button" class="button quiet" id="next-page">下一页</button>
+        </nav>
+      </section>
+
+      <section class="method" aria-labelledby="method-heading">
+        <h2 id="method-heading">怎样理解上述结果？</h2>
+        <div class="method-grid">
+          <p><strong>指标口径：</strong>转化率 = 购买人数 ÷ 结账人数；绝对提升 = B 转化率 − A 转化率（pp）；相对提升 = 差值 ÷ A 转化率（%）。分母为 0 或缺组时不可用，不代表 0% 转化率。</p>
+          <p><strong>统计方法：</strong>采用独立比例、未合并方差的 Wald 双侧正态近似区间（1.96 个标准误）。任一组购买或未购买人数不足 5 时不计算区间。该近似不保证未来转化效果。</p>
+          <p><strong>评审边界：</strong>假设随机分流、用户结果独立；导入的聚合记录无法核实这些前提。区间跨零不代表等效。设备和日期切片仅供探索，不做多重比较校正或自动上线决策。</p>
+        </div>
+      </section>
+    </section>
+    <noscript><p class="notice error">请开启浏览器 JavaScript，以使用离线看板。</p></noscript>
+    <footer><span>Signal · 原创实验工作台</span><span>示例为虚构数据。导入的 CSV 仅留在当前浏览器页签内存；没有网络上传或持久化存储。</span></footer>
+  </main>
+
+  <script id="fixture" type="text/csv">
+date,device,variant,shoppers,buyers
+2026-12-01,mobile,A,300,25
+2026-12-01,mobile,B,300,34
+2026-12-01,desktop,A,200,27
+2026-12-01,desktop,B,200,28
+2026-12-02,mobile,A,300,27
+2026-12-02,mobile,B,300,36
+2026-12-02,desktop,A,200,29
+2026-12-02,desktop,B,200,29
+2026-12-03,mobile,A,300,30
+2026-12-03,mobile,B,300,38
+2026-12-03,desktop,A,200,30
+2026-12-03,desktop,B,200,29
+2026-12-04,mobile,A,300,26
+2026-12-04,mobile,B,300,36
+2026-12-04,desktop,A,200,26
+2026-12-04,desktop,B,200,30
+  </script>
+</body>
+</html>

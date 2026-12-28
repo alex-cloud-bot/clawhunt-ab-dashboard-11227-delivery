@@ -1,0 +1,34 @@
+Actual reference verification (local, offline; DOM test double, not browser)
+Command: node --check app.js && node --test verify.cjs
+✔ P1/N1: shipped files, embedded fixture match, no online dependencies, default exact inputs (19.75758ms)
+✔ F2/N2: both date boundaries included; filter drives every chart, register and input total (10.079669ms)
+✔ Geometry: zero-baseline rates, truthful CI positions and discontinuous daily observations (2.165811ms)
+✔ F6: empty, reversed, incomplete and open-ended date ranges clear stale plots/safely recover (8.95217ms)
+✔ F4/F5/N3: import BOM + CRLF; atomic rejection preserves legal replacement and nondefault filter (6.609626ms)
+✔ F7/F8/N4/N5: zero denominators, missing arm, sparse and zero control rate rendered safely (4.516887ms)
+✔ CSV validation and escape handling: schema, dates, group labels, counts, duplicate key and safe limits (83.771295ms)
+✔ Local import size/read failures and async race: latest selection wins; restore cancels pending file (4.389825ms)
+✔ Detailed groups paginate only the register; filter change resets pagination without changing totals incorrectly (4.084366ms)
+✔ Positive/negative evidence only from unrounded interval; neutral exact equality not victory (0.602347ms)
+ℹ tests 10
+ℹ suites 0
+ℹ pass 10
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 397.961251
+
+Command: python3 independent_check.py
+PASS N1 all: A (220, 2000) B (260, 2000), rates 0.11/0.13; pp/lift%/CI ('+2.00', '+18.18', '-0.01', '+4.01')
+PASS N2 mobile 12/2–3: A (57, 600) B (74, 600), rates 0.095/0.12333333333333334; pp/lift%/CI ('+2.83', '+29.82', '-0.69', '+6.36')
+PASS N3 replacement: A (30, 200) B (40, 200), rates 0.15/0.2; pp/lift%/CI ('+5.00', '+33.33', '-2.43', '+12.43')
+PASS F6 empty selection: A (0, 0) B (0, 0), rates None/None; pp/lift%/CI (None, None, None, None)
+PASS N4 zero denominator: A (0, 0) B (12, 100), rates None/0.12; pp/lift%/CI (None, None, None, None)
+PASS N4 missing variant: A (10, 100) B (0, 0), rates 0.1/None; pp/lift%/CI (None, None, None, None)
+PASS N5 sparse: A (1, 20) B (2, 20), rates 0.05/0.1; pp/lift%/CI ('+5.00', '+100.00', None, None)
+PASS N5 zero control rate: A (0, 100) B (10, 100), rates 0.0/0.1; pp/lift%/CI ('+10.00', None, None, None)
+
+Browser check: /usr/bin/chromium is a launcher; /usr/lib/chromium/chromium is absent.
+Cloud browser local file:// preview rejected by its URL protocol policy; localhost preview returned ERR_CONNECTION_REFUSED.
+Actual browser layout, file picker, console and screenshots remain unverified. No network publish or screenshot emulation.

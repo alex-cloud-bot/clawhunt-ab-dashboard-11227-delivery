@@ -1,0 +1,81 @@
+{
+  "browser": "159.0.8154.113",
+  "offline": true,
+  "results": [
+    {
+      "width": 1440,
+      "case": "baseline",
+      "horizontal_overflow": {
+        "inner": 1440,
+        "scroll": 1440,
+        "body": 1440
+      },
+      "screenshot": "1440-baseline.png"
+    },
+    {
+      "width": 1440,
+      "case": "combined",
+      "horizontal_overflow": {
+        "inner": 1440,
+        "scroll": 1440,
+        "body": 1440
+      },
+      "screenshot": "1440-combined.png"
+    },
+    {
+      "width": 1440,
+      "case": "empty",
+      "horizontal_overflow": {
+        "inner": 1440,
+        "scroll": 1440,
+        "body": 1440
+      },
+      "screenshot": "1440-empty.png"
+    },
+    {
+      "width": 1440,
+      "functional_checks": "PASS",
+      "console_errors": [],
+      "remote_requests": [],
+      "keyboard_focus_and_enter": "PASS"
+    },
+    {
+      "width": 390,
+      "case": "baseline",
+      "horizontal_overflow": {
+        "inner": 390,
+        "scroll": 390,
+        "body": 390
+      },
+      "screenshot": "390-baseline.png"
+    },
+    {
+      "width": 390,
+      "case": "combined",
+      "horizontal_overflow": {
+        "inner": 390,
+        "scroll": 390,
+        "body": 390
+      },
+      "screenshot": "390-combined.png"
+    },
+    {
+      "width": 390,
+      "case": "empty",
+      "horizontal_overflow": {
+        "inner": 390,
+        "scroll": 390,
+        "body": 390
+      },
+      "screenshot": "390-empty.png"
+    },
+    {
+      "width": 390,
+      "functional_checks": "PASS",
+      "console_errors": [],
+      "remote_requests": [],
+      "keyboard_focus_and_enter": "PASS"
+    }
+  ],
+  "visual_readability_requires_manual_capture_review": true
+}

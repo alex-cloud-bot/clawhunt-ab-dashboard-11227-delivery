@@ -1,0 +1,85 @@
+Independent delivery check: package required paths present; markdown relative links resolve; no symlinks or hidden paths.
+Environment: Linux-6.18.64-x86_64-with-glibc2.41; Python 3.12.16; Node v24.24.0
+Clean ZIP round-trip: 25 snapshot files, CRC valid, safe relative names; extracted in fresh directory with spaces.
+All extracted file bytes equal snapshot source.
+
+$ node --check reference/app.js
+
+exit=0
+
+$ node --test reference/verify.cjs
+✔ P1/N1: shipped files, embedded fixture match, no online dependencies, default exact inputs (22.744738ms)
+✔ F2/N2: both date boundaries included; filter drives every chart, register and input total (16.141877ms)
+✔ Geometry: zero-baseline rates, truthful CI positions and discontinuous daily observations (3.036225ms)
+✔ F6: empty, reversed, incomplete and open-ended date ranges clear stale plots/safely recover (12.717364ms)
+✔ F4/F5/N3: import BOM + CRLF; atomic rejection preserves legal replacement and nondefault filter (7.471226ms)
+✔ F7/F8/N4/N5: zero denominators, missing arm, sparse and zero control rate rendered safely (5.582322ms)
+✔ CSV validation and escape handling: schema, dates, group labels, counts, duplicate key and safe limits (101.673419ms)
+✔ Local import size/read failures and async race: latest selection wins; restore cancels pending file (4.459497ms)
+✔ Detailed groups paginate only the register; filter change resets pagination without changing totals incorrectly (4.485564ms)
+✔ Positive/negative evidence only from unrounded interval; neutral exact equality not victory (0.642582ms)
+ℹ tests 10
+ℹ suites 0
+ℹ pass 10
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 467.708709
+exit=0
+
+$ python3 reference/independent_check.py
+PASS N1 all: A (220, 2000) B (260, 2000), rates 0.11/0.13; pp/lift%/CI ('+2.00', '+18.18', '-0.01', '+4.01')
+PASS N2 mobile 12/2–3: A (57, 600) B (74, 600), rates 0.095/0.12333333333333334; pp/lift%/CI ('+2.83', '+29.82', '-0.69', '+6.36')
+PASS N3 replacement: A (30, 200) B (40, 200), rates 0.15/0.2; pp/lift%/CI ('+5.00', '+33.33', '-2.43', '+12.43')
+PASS F6 empty selection: A (0, 0) B (0, 0), rates None/None; pp/lift%/CI (None, None, None, None)
+PASS N4 zero denominator: A (0, 0) B (12, 100), rates None/0.12; pp/lift%/CI (None, None, None, None)
+PASS N4 missing variant: A (10, 100) B (0, 0), rates 0.1/None; pp/lift%/CI (None, None, None, None)
+PASS N5 sparse: A (1, 20) B (2, 20), rates 0.05/0.1; pp/lift%/CI ('+5.00', '+100.00', None, None)
+PASS N5 zero control rate: A (0, 100) B (10, 100), rates 0.0/0.1; pp/lift%/CI ('+10.00', None, None, None)
+exit=0
+
+$ node --test qa/independent_ui.test.cjs
+✔ P1 static integrity: embedded CSV exact, unique IDs, local references and no external requests/third-party script dependencies (2.566536ms)
+✔ N1/N2/F2/F3: exact displays, actual chosen controls, chart geometry and detailed count consistency (39.285433ms)
+✔ F4/F5/F6 actual asynchronous file handler; replacement data, atomic reject including malformed all-empty row; empty + reset + restore (20.374579ms)
+✔ N4/N5/F7/F8: missing or zero denominator, sparse, A real zero; no false trend rate (10.971314ms)
+✔ Concurrency: old pending File.text result cannot overwrite newer valid import or restored example (5.428277ms)
+✔ Randomized independent count-based variance and segment/group/trend conservation, 100 deterministic cases (20.620429ms)
+✔ Calendar trend missing dates/arm gaps + many strata paging; validated device labels prevent injection (8.432064ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 7
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 408.576496
+exit=0
+
+$ python3 qa/independent_oracle.py
+N1 all counts (220, 2000, 260, 2000) rates 0.110000 0.130000 pp 2.000000 relative% 18.181818 CI (-0.013178581249064791, 4.013178581249066) rows 16
+N2 mobile days 2-3 counts (57, 600, 74, 600) rates 0.095000 0.123333 pp 2.833333 relative% 29.824561 CI (-0.6919181680702398, 6.358584834736907) rows 4
+mobile all counts (108, 1200, 144, 1200) rates 0.090000 0.120000 pp 3.000000 relative% 33.333333 CI (0.5499999999999998, 5.45) rows 8
+desktop all counts (112, 800, 116, 800) rates 0.140000 0.145000 pp 0.500000 relative% 3.571429 CI (-2.9256222062568447, 3.92562220625684) rows 8
+all days 2-3 counts (116, 1000, 132, 1000) rates 0.116000 0.132000 pp 1.600000 relative% 13.793103 CI (-1.2880585035625574, 4.4880585035625575) rows 8
+N3 replacement counts (30, 200, 40, 200) rates 0.150000 0.200000 pp 5.000000 relative% 33.333333 CI (-2.431217935170518, 12.431217935170523) rows 4
+F4 replacement mobile day 5 counts (20, 100, 25, 100) rates 0.200000 0.250000 pp 5.000000 relative% 25.000000 CI (-6.554029600100566, 16.554029600100563) rows 2
+F6 empty counts (0, 0, 0, 0) rates N/A N/A pp N/A relative% N/A CI None rows 0
+N4 zero denominator counts (0, 0, 12, 100) rates N/A 0.120000 pp N/A relative% N/A CI None rows 2
+N4 missing arm counts (10, 100, 0, 0) rates 0.100000 N/A pp N/A relative% N/A CI None rows 1
+N5 sparse counts (1, 20, 2, 20) rates 0.050000 0.100000 pp 5.000000 relative% 100.000000 CI None rows 2
+N5 zero base counts (0, 100, 10, 100) rates 0.000000 0.100000 pp 10.000000 relative% N/A CI None rows 2
+independent invalid fixture rejected: invalid-buyers.csv
+independent invalid fixture rejected: invalid-date.csv
+independent invalid fixture rejected: invalid-duplicate.csv
+PASS: 12 independent numeric cases and 3 deliberately invalid CSV fixtures; all use original package CSV; no app code used.
+exit=0
+
+Core SHA-256 for this exact independent review snapshot:
+8f933950c7ca457babb11cfc15f7d1f3fb9f43e64498203cf48b2de1672833ab  reference/index.html
+e6906ab632cc21e6907e000c3f130d598bc05680e01608f7ac36f0b1ea86c9c5  reference/styles.css
+5a17fae96d8953fc650e61f1bcaf78ea7d1b16862edc3ff2367e55c9537e943b  reference/app.js
+af9c227438223b73b2de703ec16e06267a2ee78bfa6e77172a0d4a675aff32aa  data/experiment.csv
+
+Browser caveat: no real browser test run; Chromium wrapper target absent. Approved official Playwright installation via cdn.playwright.dev returned HTTP 403. Browser acceptance script syntax checked only. No browser screenshot/console/native File API/viewport claim.

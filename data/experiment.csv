@@ -1,0 +1,17 @@
+date,device,variant,shoppers,buyers
+2026-12-01,mobile,A,300,25
+2026-12-01,mobile,B,300,34
+2026-12-01,desktop,A,200,27
+2026-12-01,desktop,B,200,28
+2026-12-02,mobile,A,300,27
+2026-12-02,mobile,B,300,36
+2026-12-02,desktop,A,200,29
+2026-12-02,desktop,B,200,29
+2026-12-03,mobile,A,300,30
+2026-12-03,mobile,B,300,38
+2026-12-03,desktop,A,200,30
+2026-12-03,desktop,B,200,29
+2026-12-04,mobile,A,300,26
+2026-12-04,mobile,B,300,36
+2026-12-04,desktop,A,200,26
+2026-12-04,desktop,B,200,30
